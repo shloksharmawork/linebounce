@@ -1,0 +1,25 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  linux-clang18:
+    runs-on: ubuntu-24.04
+    strategy:
+      matrix:
+        opt: ["-O1", "-O2"]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install Clang 18 and LLVM 18
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq clang-18 llvm-18 cmake build-essential
+      - name: Configure and build (${{ matrix.opt }})
+        run: |
+          cmake -B build -DCMAKE_CXX_COMPILER=clang++-18 -DLB_USER_OPT=${{ matrix.opt }}
+          cmake --build build -j
+      - name: Run tests (${{ matrix.opt }})
+        run: ctest --test-dir build --output-on-failure

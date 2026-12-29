@@ -1,5 +1,10 @@
 # linebounce
 
+[![CI](https://github.com/shloksharmawork/linebounce/actions/workflows/ci.yml/badge.svg)](https://github.com/shloksharmawork/linebounce/actions/workflows/ci.yml)
+![C++20](https://img.shields.io/badge/C%2B%2B-20-blue)
+![Clang](https://img.shields.io/badge/Clang-18-orange)
+![License: MIT](https://img.shields.io/badge/license-MIT-green)
+
 Deterministic C++20 unit tests for cache-line ownership transfers, true/false sharing, and counterfactual layout replay.
 
 `linebounce` links a small uninstrumented runtime against Clang's ThreadSanitizer compiler hooks (`-fsanitize=thread`) and runs your threads under a deterministic single-token scheduler (`splitmix64` quanta). Instead of chasing noisy wall-clock microbenchmarks, it gives exact, repeatable cache-line transfer counts that can fail CI via `LB_EXPECT_LE`.

@@ -7,6 +7,8 @@
 
 Deterministic C++20 unit tests for cache-line ownership transfers, true/false sharing, and counterfactual layout replay.
 
+![linebounce terminal demo](assets/demo.svg)
+
 `linebounce` links a small uninstrumented runtime against Clang's ThreadSanitizer compiler hooks (`-fsanitize=thread`) and runs your threads under a deterministic single-token scheduler (`splitmix64` quanta). Instead of chasing noisy wall-clock microbenchmarks, it gives exact, repeatable cache-line transfer counts that can fail CI via `LB_EXPECT_LE`.
 
 > **Hardware disclaimer:** Every count below comes from a sequential cache-line ownership model — **not** hardware performance counters. Do not claim wall-clock speedups until results are validated with `perf c2c` on multi-core bare-metal hardware.
